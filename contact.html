@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Gadget</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <div id="header-container"></div>
+    
+    <div id="breadcrumb-container"></div>
+
+    <main class="main-content">
+        <div class="auth-container">
+            <div class="auth-card" style="max-width: 600px;">
+                <h1>Contact Us</h1>
+                <p class="auth-subtitle">We'd love to hear from you</p>
+                
+                <form id="contact-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message / Complaint</label>
+                        <textarea id="message" required rows="5"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary btn-full">Send Message</button>
+                </form>
+                
+                <div id="success-message" class="success-message"></div>
+                <div id="error-message" class="error-message"></div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script type="module" src="js/components.js"></script>
+    <script type="module" src="js/contact.js"></script>
+</body>
+</html>

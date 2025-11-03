@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Gadget Store</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+    <div id="header-container"></div>
+    
+    <div id="breadcrumb-container"></div>
+
+    <main class="main-content">
+        <section class="shop-section">
+            <div class="shop-header">
+                <h1>Discover Our Collection</h1>
+                <p class="shop-subtitle">Find the perfect gadgets for your needs</p>
+            </div>
+            
+            <!-- Enhanced Filters -->
+            <div class="shop-filters">
+                <div class="search-filter">
+                    <input type="text" id="search-input" placeholder="Search products..." autocomplete="off">
+                    <button class="clear-search" id="clear-search" style="display: none;" aria-label="Clear search">×</button>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="category-filter">Category</label>
+                    <select id="category-filter">
+                        <option value="all">All Products</option>
+                        <option value="laptop">Laptop</option>
+                        <option value="phone">Phone</option>
+                        <option value="gift">Gift Sets</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="sort-filter">Sort By</label>
+                    <select id="sort-filter">
+                        <option value="featured">Featured</option>
+                        <option value="name">Name (A-Z)</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                    </select>
+                </div>
+
+                <div class="view-toggle">
+                    <button class="view-btn active" data-view="grid" aria-label="Grid view">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                            <rect x="2" y="2" width="6" height="6" rx="1"/>
+                            <rect x="12" y="2" width="6" height="6" rx="1"/>
+                            <rect x="2" y="12" width="6" height="6" rx="1"/>
+                            <rect x="12" y="12" width="6" height="6" rx="1"/>
+                        </svg>
+                    </button>
+                    <button class="view-btn" data-view="list" aria-label="List view">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                            <rect x="2" y="3" width="16" height="3" rx="1"/>
+                            <rect x="2" y="9" width="16" height="3" rx="1"/>
+                            <rect x="2" y="15" width="16" height="3" rx="1"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Filters Display -->
+            <div class="active-filters" id="active-filters"></div>
+
+            <!-- Results Summary -->
+            <div class="results-summary" id="results-summary"></div>
+            
+            <!-- Products Container -->
+            <div class="product-grid" id="products-container" data-view="grid">
+                <!-- Products will be loaded dynamically -->
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p class="loading-text">Loading amazing products...</p>
+                </div>
+            </div>
+
+            <!-- Empty State (shown when no products match) -->
+            <div class="empty-state" id="empty-state" style="display: none;">
+                <div class="empty-state-icon">🔍</div>
+                <h3>No Products Found</h3>
+                <p>Try adjusting your filters or search terms</p>
+                <button class="btn-primary" id="clear-filters-btn">Clear All Filters</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <div id="footer-container"></div>
+
+    <script type="module" src="js/components.js"></script>
+    <script type="module" src="js/shop.js"></script>
+</body>
+</html>

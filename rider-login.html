@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rider Login - Delivery System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(to bottom right, #0f172a, #1e293b, #334155);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15), transparent);
+            border-radius: 50%;
+            top: -250px;
+            right: -250px;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(147, 51, 234, 0.15), transparent);
+            border-radius: 50%;
+            bottom: -200px;
+            left: -200px;
+            animation: pulse 6s ease-in-out infinite reverse;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 50px 40px;
+            border-radius: 32px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            max-width: 520px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .header-section h1 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .header-section p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 15px;
+            font-weight: 400;
+        }
+
+        .riders-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 35px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .riders-grid::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .riders-grid::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .riders-grid::-webkit-scrollbar-thumb {
+            background: rgba(59, 130, 246, 0.5);
+            border-radius: 10px;
+        }
+
+        .rider-option {
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rider-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .rider-option:hover::before {
+            left: 100%;
+        }
+
+        .rider-option:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateX(5px);
+        }
+
+        .rider-option.active {
+            border-color: #3b82f6;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3);
+        }
+
+        .rider-avatar {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+
+        .rider-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .rider-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rider-meta {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 8px #10b981;
+            animation: blink 2s infinite;
+        }
+
+        .status-indicator.offline {
+            background: #ef4444;
+            box-shadow: 0 0 8px #ef4444;
+            animation: none;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .btn-continue {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-continue:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.5);
+        }
+
+        .btn-continue:active:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .btn-continue:disabled {
+            background: rgba(255, 255, 255, 0.1);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .loading-state {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 30px;
+            font-size: 15px;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(59, 130, 246, 0.3);
+            border-top-color: #3b82f6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .error-banner {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .checkmark {
+            color: #3b82f6;
+            font-size: 20px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .rider-option.active .checkmark {
+            opacity: 1;
+        }
+
+        @media (max-width: 600px) {
+            .login-container {
+                padding: 40px 25px;
+            }
+
+            .header-section h1 {
+                font-size: 30px;
+            }
+
+            .riders-grid {
+                max-height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="header-section">
+            <div class="logo-icon">🛵</div>
+            <h1>Rider Portal</h1>
+            <p>Choose your profile to start deliveries</p>
+        </div>
+
+        <div id="error-container"></div>
+        
+        <div id="riders-container" class="riders-grid">
+            <div class="loading-state">
+                <div class="loading-spinner"></div>
+                Loading available riders...
+            </div>
+        </div>
+
+        <button class="btn-continue" id="login-btn" onclick="loginAsRider()" disabled>
+            Continue to Dashboard
+        </button>
+    </div>
+
+    <script type="module">
+        import { db, collection, getDocs, doc, updateDoc, Timestamp } from "./js/firebase-config.js"
+
+        let selectedRiderId = null
+        let riders = []
+
+        async function loadRiders() {
+            try {
+                const ridersSnapshot = await getDocs(collection(db, "riders"))
+                riders = []
+
+                ridersSnapshot.forEach((doc) => {
+                    riders.push({ id: doc.id, ...doc.data() })
+                })
+
+                displayRiders(riders)
+            } catch (error) {
+                console.error("Error loading riders:", error)
+                showError("Unable to load riders. Please refresh the page.")
+            }
+        }
+
+        function displayRiders(riders) {
+            const container = document.getElementById('riders-container')
+
+            if (riders.length === 0) {
+                container.innerHTML = `
+                    <div class="loading-state">
+                        No riders available. Contact administrator.
+                    </div>
+                `
+                return
+            }
+
+            container.innerHTML = riders.map(rider => {
+                const isOnline = rider.isOnline || rider.status === 'online'
+                const statusClass = isOnline ? '' : 'offline'
+                
+                return `
+                    <div class="rider-option" onclick="selectRider('${rider.id}')">
+                        <div class="rider-avatar">🛵</div>
+                        <div class="rider-details">
+                            <div class="rider-name">
+                                ${rider.name}
+                                <span class="checkmark">✓</span>
+                            </div>
+                            <div class="rider-meta">
+                                <span style="display: flex; align-items: center; gap: 6px;">
+                                    <span class="status-indicator ${statusClass}"></span>
+                                    ${isOnline ? 'Online' : 'Offline'}
+                                </span>
+                                <span>${rider.vehicle}</span>
+                                <span>${rider.phone}</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }).join('')
+        }
+
+        window.selectRider = function(riderId) {
+            selectedRiderId = riderId
+            
+            document.querySelectorAll('.rider-option').forEach(card => {
+                card.classList.remove('active')
+            })
+            event.currentTarget.classList.add('active')
+            
+            document.getElementById('login-btn').disabled = false
+        }
+
+        window.loginAsRider = async function() {
+            if (!selectedRiderId) return
+
+            const loginBtn = document.getElementById('login-btn')
+            loginBtn.disabled = true
+            loginBtn.textContent = 'Logging in...'
+
+            try {
+                await updateDoc(doc(db, "riders", selectedRiderId), {
+                    lastActive: Timestamp.now(),
+                    isOnline: true,
+                    status: 'online'
+                })
+
+                localStorage.setItem('currentRiderId', selectedRiderId)
+                window.location.href = 'rider-orders.html'
+            } catch (error) {
+                console.error('Login error:', error)
+                showError('Login failed. Please try again.')
+                loginBtn.disabled = false
+                loginBtn.textContent = 'Continue to Dashboard'
+            }
+        }
+
+        function showError(message) {
+            const errorContainer = document.getElementById('error-container')
+            errorContainer.innerHTML = `
+                <div class="error-banner">
+                    ⚠️ ${message}
+                </div>
+            `
+        }
+
+        loadRiders()
+    </script>
+</body>
+</html>

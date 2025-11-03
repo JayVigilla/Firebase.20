@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gadget - Home</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .carousel-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: transparent !important;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 0 8%;
+            z-index: 2;
+        }
+        
+        /* Add text shadow for better readability */
+        .carousel-title,
+        .carousel-subtitle {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+    </style>
+</head>
+<body>
+    <div id="header-container"></div>
+    
+    <div id="breadcrumb-container"></div>
+
+    <main class="main-content">
+        
+        <!-- Enhanced Hero Carousel -->
+        <section class="hero-carousel">
+            <div class="carousel-container">
+                <div class="carousel-slide active">
+                    <img src="images/phoo5.avif" alt="Beautiful Bouquets">
+                    <div class="carousel-overlay">
+                        <div class="carousel-content">
+                            <h2 class="carousel-title">Premium Laptop</h2>
+                            <p class="carousel-subtitle">Handcrafted with love for your special moments</p>
+                            <a href="shop.html?category=laptops" class="btn-carousel">Shop Laptops</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <img src="images/pho1.avif" alt="Awesome Phone">
+                    <div class="carousel-overlay">
+                        <div class="carousel-content">
+                            <h2 class="carousel-title">Awesome Phone</h2>
+                            <p class="carousel-subtitle">Celebrate life's sweetest moments with us</p>
+                            <a href="shop.html?category=phone" class="btn-carousel">Shop Phones</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <img src="images/photo.avif" alt="Special Phone">
+                    <div class="carousel-overlay">
+                        <div class="carousel-content">
+                            <h2 class="carousel-title">Special Phone Collections</h2>
+                            <p class="carousel-subtitle">Make every moment unforgettable</p>
+                            <a href="shop.html" class="btn-carousel">Explore All</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-btn prev" onclick="changeSlide(-1)">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </button>
+            <button class="carousel-btn next" onclick="changeSlide(1)">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
+            </button>
+            <div class="carousel-indicators">
+                <span class="indicator active" onclick="goToSlide(0)"></span>
+                <span class="indicator" onclick="goToSlide(1)"></span>
+                <span class="indicator" onclick="goToSlide(2)"></span>
+            </div>
+        </section>
+
+        <!-- Category Quick Access Section -->
+        <section class="category-section">
+            <div class="category-grid">
+                <div class="category-card" onclick="window.location.href='shop.html?category=bouquets'">
+                    <div class="category-icon">💻</div>
+                    <h3>Laptop</h3>
+                    <p>Amazing laptop</p>
+                </div>
+                <div class="category-card" onclick="window.location.href='shop.html?category=cakes'">
+                    <div class="category-icon">📲</div>
+                    <h3>Cellphone</h3>
+                    <p>Special Cellphone</p>
+                </div>
+                <div class="category-card" onclick="window.location.href='shop.html?category=occasions'">
+                    <div class="category-icon">🎉</div>
+                    <h3>Occasions</h3>
+                    <p>Special Moments</p>
+                </div>
+                <div class="category-card" onclick="window.location.href='shop.html?category=gifts'">
+                    <div class="category-icon">🎁</div>
+                    <h3>Gift Sets</h3>
+                    <p>Perfect Combos</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products Section -->
+        <section class="featured-products">
+            <div class="section-header">
+                <h2>Featured Products</h2>
+                <p class="section-subtitle">Handpicked selections just for you</p>
+            </div>
+            <div class="product-grid" id="featured-products">
+                <!-- Products will be loaded dynamically -->
+            </div>
+            <div class="section-footer">
+                <a href="shop.html" class="btn-secondary">View All Products</a>
+            </div>
+        </section>
+
+        
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/home.js"></script>
+</body>
+</html>
